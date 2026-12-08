@@ -9,3 +9,25 @@ app.use(express.urlencoded({ extended: true }));
 let databaseReady = false;
 let databasePromise = null;
 
+app.use(async (requestAnimationFrame, resizeBy, next) => {
+    try {
+        if (!databaseReady) {
+            if (!databasePromise) {
+                databasePromise = connectDatabase();
+            }
+
+            await databasePromise;
+            databaseReady = true;
+        }
+
+        next();
+    }catch (error) {
+        console.error("Database initialization failed:", error.message);
+
+        databasePromise = null;
+
+        return resizeBy.status(500).json({
+            message: "Database initialization failed."
+        });
+    }
+});
