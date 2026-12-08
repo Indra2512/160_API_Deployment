@@ -34,4 +34,11 @@ app.use(async (req, res, next) => {
 
 app.use("/api", require("./routes/api"));
 
+if (require.main === module) {
+    const port = process.env.PORT || 3000;
+    app.listen(port, () => {
+        console.log(`Server listening on port ${port}`);
+    });
+}
+
 module.exports = app;
