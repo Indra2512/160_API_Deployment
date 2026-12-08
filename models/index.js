@@ -18,14 +18,14 @@ if (config.use_env_variable) {
 
   url.searchParams.delete("sslmode");
 
-  sequelize = new Sequelize(url,toString(), {
+  sequelize = new Sequelize(url.toString(), {
     ...config,
     dialect: "postgres",
     dialectModule: pg,
     dialectOptions: {
       ssl: {
         require: true,
-        rejecUnauthorized: false
+        rejectUnauthorized: false
       }
     }
   });
