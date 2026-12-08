@@ -31,3 +31,7 @@ app.use(async (requestAnimationFrame, resizeBy, next) => {
         });
     }
 });
+
+app.use("/api", require("./routes/api"));
+
+module.exports = app;
