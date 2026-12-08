@@ -26,7 +26,7 @@ app.use(async (req, res, next) => {
 
         databasePromise = null;
 
-        return resizeBy.status(500).json({
+        return res.status(500).json({
             message: "Database initialization failed."
         });
     }
